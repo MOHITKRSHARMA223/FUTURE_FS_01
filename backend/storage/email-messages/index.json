@@ -103,5 +103,20 @@
     "category": "Emails",
     "read": false,
     "archived": false
+  },
+  {
+    "id": "mq53req6.s1c",
+    "fromName": "HMAC Tester",
+    "fromEmail": "hmac-test@example.com",
+    "subject": "HMAC test message",
+    "body": "This is a signed webhook test",
+    "receivedAt": "2026-06-08T11:03:19.344Z",
+    "phone": "+1-555-0101",
+    "company": "HMACTestCo",
+    "starred": false,
+    "important": false,
+    "category": "Emails",
+    "read": false,
+    "archived": false
   }
 ]
