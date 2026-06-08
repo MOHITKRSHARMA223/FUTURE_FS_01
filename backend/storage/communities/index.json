@@ -1,0 +1,47 @@
+[
+  {
+    "id": "6e34f239-83be-4d0d-9b47-ae6da0c99b2f",
+    "communityName": "hackshastra",
+    "organizationName": "SRM UNIVERSITY AP",
+    "role": "EVENT MANAGEMENT MEMBER",
+    "description": "i'm organise Block Forge - Blockchain Workshop & Hackathon , TEXPO'26 - Student Innovation & Industry Technology Expo,  AI Innovators Meetup",
+    "websiteUrl": "https://www.hackshastrasrmuap.dev/",
+    "joinDate": "2026-02-27T00:00:00.000Z",
+    "logoFileName": "1780309686538-b8525667-3f45-4aa9-a4b9-2f902504cfe1.png",
+    "logoFilePath": "C:\\Users\\mohit\\OneDrive\\Desktop\\port2\\backend\\storage\\communities\\logos\\1780309686538-b8525667-3f45-4aa9-a4b9-2f902504cfe1.png",
+    "logoFileType": "image/png",
+    "order": 1,
+    "createdAt": "2026-06-01T10:28:06.551Z",
+    "updatedAt": "2026-06-01T10:41:50.731Z"
+  },
+  {
+    "id": "05391a79-06e1-4243-8354-1cd88c85b7a2",
+    "communityName": "discipline committee",
+    "organizationName": "SRM UNIVERSITY AP",
+    "role": "AFFILIATE",
+    "description": "i'm the member of the  dicipilne committee in infinitus udgam event",
+    "websiteUrl": "",
+    "joinDate": "2026-01-07T00:00:00.000Z",
+    "logoFileName": "1780310422061-14a43b59-9049-4703-8b78-8f2436ade60e.png",
+    "logoFilePath": "C:\\Users\\mohit\\OneDrive\\Desktop\\port2\\backend\\storage\\communities\\logos\\1780310422061-14a43b59-9049-4703-8b78-8f2436ade60e.png",
+    "logoFileType": "image/png",
+    "order": 2,
+    "createdAt": "2026-06-01T10:40:22.094Z",
+    "updatedAt": "2026-06-01T10:40:22.094Z"
+  },
+  {
+    "id": "10404e2d-1f67-44bf-885d-fd4ef2def3e5",
+    "communityName": "ACM STUDENT CHAPTER",
+    "organizationName": "SRM UNIVERSITY AP",
+    "role": "EVENT MANAGEMENT MEMBER",
+    "description": "i help to organies a bootcamp",
+    "websiteUrl": "",
+    "joinDate": "2026-06-01T00:00:00.000Z",
+    "logoFileName": "1780344908277-0a8631f9-0f38-47d5-a39e-3c4bfe91dd3c.jpg",
+    "logoFilePath": "C:\\Users\\mohit\\OneDrive\\Desktop\\port2\\backend\\storage\\communities\\logos\\1780344908277-0a8631f9-0f38-47d5-a39e-3c4bfe91dd3c.jpg",
+    "logoFileType": "image/jpeg",
+    "order": 3,
+    "createdAt": "2026-06-01T20:15:08.284Z",
+    "updatedAt": "2026-06-01T20:15:08.284Z"
+  }
+]

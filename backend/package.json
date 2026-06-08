@@ -1,0 +1,24 @@
+{
+  "name": "mohit-portfolio-backend",
+  "version": "1.0.0",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon --ignore storage/** server.js",
+    "start": "node server.js",
+    "migrate:skills": "node scripts/migrateSkillsToMongo.js",
+    "test:webhook:hmac": "node test_webhook_hmac.js",
+    "test:webhook:verify": "node test_webhook_and_verify.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mongoose": "^8.6.1",
+    "multer": "^1.4.5-lts.1",
+    "socket.io": "^4.8.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

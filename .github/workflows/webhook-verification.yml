@@ -1,0 +1,49 @@
+name: Webhook Verification
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  webhook-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install backend deps
+        run: |
+          cd backend
+          npm ci
+
+      - name: Start backend server
+        run: |
+          cd backend
+          nohup node server.js > server.log 2>&1 &
+          sleep 2
+
+      - name: Run automated verify test
+        run: |
+          node backend/test_webhook_and_verify.js
+
+      - name: Run signed webhook example
+        env:
+          INBOX_WEBHOOK_SECRET: ${{ secrets.INBOX_WEBHOOK_SECRET }}
+        run: |
+          node backend/test_webhook_hmac.js
+
+      - name: Upload server log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: server-log
+          path: backend/server.log
