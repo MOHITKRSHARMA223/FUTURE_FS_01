@@ -1,3 +1,4 @@
+import './src/config/loadEnv.js';
 import crypto from 'crypto';
 
 const SECRET = process.env.INBOX_WEBHOOK_SECRET || 'test-secret';

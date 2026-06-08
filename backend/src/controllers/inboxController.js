@@ -146,7 +146,6 @@ export const getInbox = async (req, res, next) => {
 
 export const countUnread = async (_req, res, next) => {
   try {
-    const inboxRes = await getInbox({_req}, { status: () => ({ json: (o) => o }) }, next).catch(() => null);
     // fallback manual: read inbox
     const contacts = mongoose.connection.readyState === 1 ? await ContactMessage.countDocuments({ read: false }) : (await loadIndex(CONTACT_INDEX)).filter((m) => !m.read).length;
     const emails = (await loadIndex(EMAIL_INDEX)).filter((e) => !e.read).length;

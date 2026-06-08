@@ -17,10 +17,9 @@ const navItems = [
   { label: "Contact", href: "#contact" },
 ];
 
-function Navbar({ theme, onToggleTheme }) {
+function Navbar({ theme, onToggleTheme, adminToken }) {
   const [unreadCount, setUnreadCount] = useState(0);
   const location = useLocation();
-  const adminToken = getStoredAdminToken();
 
   useEffect(() => {
     let mounted = true;
@@ -42,8 +41,7 @@ function Navbar({ theme, onToggleTheme }) {
       mounted = false;
       if (iv) clearInterval(iv);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [adminToken]);
 
   const handleAnchorNav = (targetId) => {
     if (location.pathname !== "/") {

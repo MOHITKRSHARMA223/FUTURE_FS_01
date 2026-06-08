@@ -1,6 +1,6 @@
+import "./src/config/loadEnv.js";
 import express from "express";
 import cors from "cors";
-import dotenv from "dotenv";
 import connectDatabase from "./src/config/db.js";
 import adminAuthRoutes from "./src/routes/adminAuthRoutes.js";
 import contactRoutes from "./src/routes/contactRoutes.js";
@@ -17,7 +17,6 @@ import educationRoutes from "./src/routes/educationRoutes.js";
 import path from 'path';
 import { notFound, errorHandler } from "./src/middleware/errorHandler.js";
 
-dotenv.config();
 // basic startup info
 console.log('Starting backend...');
 console.log(`Working directory: ${process.cwd()}`);

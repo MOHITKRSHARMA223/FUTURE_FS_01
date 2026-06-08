@@ -1,11 +1,20 @@
 // use global fetch (Node 18+)
+import './src/config/loadEnv.js';
 import { signAdminToken } from './src/utils/adminAuth.js';
+import crypto from 'crypto';
 
+const SECRET = process.env.INBOX_WEBHOOK_SECRET;
 const BASE = 'http://127.0.0.1:5000';
 
 async function run() {
   const payload = { fromName: 'DeleteTester', fromEmail: 'delete@test.local', subject: 'Delete test', body: 'please delete me' };
-  const post = await fetch(`${BASE}/api/inbox/webhook`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+  const rawBody = JSON.stringify(payload);
+  const headers = { 'Content-Type': 'application/json' };
+  if (SECRET) {
+    const sig = crypto.createHmac('sha256', SECRET).update(rawBody).digest('hex');
+    headers['x-inbox-signature'] = `sha256=${sig}`;
+  }
+  const post = await fetch(`${BASE}/api/inbox/webhook`, { method: 'POST', headers: headers, body: rawBody });
   const postText = await post.text();
   console.log('POST:', post.status, postText);
   let id = null;

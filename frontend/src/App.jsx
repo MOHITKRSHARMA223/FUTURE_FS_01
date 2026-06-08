@@ -8,10 +8,12 @@ import Footer from "./components/Footer";
 import HomePage from "./pages/HomePage";
 import ProjectsPage from "./pages/ProjectsPage";
 import AdminDashboard from "./pages/AdminDashboard";
+import { getStoredAdminToken } from "./utils/adminAuth";
 
 function App() {
   const [loading, setLoading] = useState(true);
   const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "dark");
+  const [adminToken, setAdminToken] = useState(() => getStoredAdminToken());
   const location = useLocation();
 
   useEffect(() => {
@@ -36,7 +38,7 @@ function App() {
 
       {!loading ? (
         <>
-          <Navbar theme={theme} onToggleTheme={toggleTheme} />
+          <Navbar theme={theme} onToggleTheme={toggleTheme} adminToken={adminToken} />
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -45,7 +47,7 @@ function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/projects" element={<ProjectsPage />} />
-              <Route path="/admin" element={<AdminDashboard />} />
+              <Route path="/admin" element={<AdminDashboard adminToken={adminToken} setAdminToken={setAdminToken} />} />
             </Routes>
             <Footer />
           </motion.div>

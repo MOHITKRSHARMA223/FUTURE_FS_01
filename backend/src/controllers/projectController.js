@@ -380,7 +380,7 @@ export const deleteProject = async (req, res, next) => {
       if (!proj) throw buildError("Project not found.", 404);
       if (proj.imageFilePath) await deleteStoredFile(proj.imageFilePath);
       for (const g of proj.gallery || []) if (g.imageFilePath) await deleteStoredFile(g.imageFilePath);
-      await proj.remove();
+      await proj.deleteOne();
 
       // re-order remaining
       const docs = await ProjectModel.find().sort({ order: 1 });

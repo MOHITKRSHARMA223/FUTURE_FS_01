@@ -1,5 +1,9 @@
+import './src/config/loadEnv.js';
 import fs from 'fs/promises';
 import path from 'path';
+import crypto from 'crypto';
+
+const SECRET = process.env.INBOX_WEBHOOK_SECRET;
 
 const payload = {
   fromName: 'Auto Tester',
@@ -10,10 +14,16 @@ const payload = {
 };
 
 async function postWebhook() {
+  const rawBody = JSON.stringify(payload);
+  const headers = { 'Content-Type': 'application/json' };
+  if (SECRET) {
+    const sig = crypto.createHmac('sha256', SECRET).update(rawBody).digest('hex');
+    headers['x-inbox-signature'] = `sha256=${sig}`;
+  }
   const res = await fetch('http://127.0.0.1:5000/api/inbox/webhook', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
+    headers: headers,
+    body: rawBody,
   });
   const text = await res.text();
   return { status: res.status, body: text };
@@ -35,7 +45,8 @@ async function pollInbox(subject, timeoutMs = 10000) {
       }
     } else {
       try {
-        const storagePath = path.join(process.cwd(), 'storage', 'email-messages', 'index.json');
+        const root = process.cwd().endsWith('backend') ? process.cwd() : path.join(process.cwd(), 'backend');
+        const storagePath = path.join(root, 'storage', 'email-messages', 'index.json');
         const data = await fs.readFile(storagePath, 'utf-8');
         const arr = JSON.parse(data || '[]');
         const found = arr.find((it) => (it.subject || '').includes(subject));

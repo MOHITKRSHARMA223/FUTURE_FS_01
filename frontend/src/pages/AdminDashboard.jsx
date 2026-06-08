@@ -16,9 +16,8 @@ const BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:5000";
 
 const initialLoginState = { username: "", password: "" };
 
-function AdminDashboard() {
+function AdminDashboard({ adminToken, setAdminToken }) {
   const [loginForm, setLoginForm] = useState(initialLoginState);
-  const [adminToken, setAdminToken] = useState(() => getStoredAdminToken());
   const [adminUser, setAdminUser] = useState(null);
   const [loadingSession, setLoadingSession] = useState(Boolean(getStoredAdminToken()));
   const [loggingIn, setLoggingIn] = useState(false);
